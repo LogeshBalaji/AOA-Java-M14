@@ -1,54 +1,75 @@
 
-# EX 4B Frog Jump - Dynamic Programming.
+# EX 4C Coin Change Problem - Dynamic Programming.
 
 ## AIM:
 To write a Java program to for given constraints.
-A Frog Jump 1 or 2 steps at a time.
+You are given an integer array coins representing coins of different denominations and an integer amount representing a total amount of money.
+
+Return the fewest number of coins that you need to make up that amount. If that amount of money cannot be made up by any combination of the coins, return -1.
+
+You may assume that you have an infinite number of each kind of coin.
 
 ## Algorithm
 1. Input Reading:
-Read an integer n representing the number of steps the frog needs to reach.
-2. Base Condition:
-If n ≤ 1, return 1 since the frog can reach step 0 or 1 in only one way.
-3. Dynamic Programming Setup:
-Create an array dp[] of size n + 1, where dp[i] stores the number of ways to reach the ith step. 
-4. State Transition:
-For each step i from 2 to n, compute
-dp[i] = dp[i - 1] + dp[i - 2],
-since the frog can jump either 1 or 2 steps at a time. 
-5.  Result Output:
-The total number of ways to reach the nth step is stored in dp[n] — print this value as the final answer. 
+Read the list of coin denominations and the target amount to make.
+2. Initialization:
+Create a dp[] array of size amount + 1, where dp[i] represents the minimum number of coins needed to make amount i.
+Initialize all values to a large number (amount + 1), and set dp[0] = 0 (0 coins needed to make amount 0).
+3. Dynamic Programming Iteration:
+For each amount i from 1 to amount, check every coin value.
+If the coin value ≤ i, update
+dp[i] = min(dp[i], dp[i - coin] + 1).
+4.  Result Check:
+After filling the array, if dp[amount] > amount, it means the target amount cannot be formed — return -1.
+5.  Output the Result:
+Otherwise, print dp[amount], the minimum number of coins needed to make the given amount. 
 
 ## Program:
 ```
 Developed by: LOGESH B
 Register Number:212224110034
-import java.util.Scanner;
+import java.util.*;
 
-public class FrogJump {
+public class Solution {
+    public int coinChange(int[] coins, int amount) {
+        int max=amount+1;
+        int[] dp=new int[amount+1];
+        Arrays.fill(dp,max);
+        dp[0]=0;
+        for(int i=1;i<=amount;i++){
+            for(int coin:coins){
+                if(coin<=i){
+                    dp[i]=Math.min(dp[i],dp[i-coin]+1);
+                }
+            }
+        }
+        return dp[amount]>amount?-1:dp[amount];
+    }
+
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        int n = scanner.nextInt();
-        scanner.close();
-        System.out.println(countWays(n));
-    }
-
-    public static int countWays(int n) {
-        if (n <= 1) return 1;
-        int[] dp = new int[n + 1];
-        dp[0] = 1;
-        dp[1] = 1;
-        for (int i = 2; i <= n; i++) {
-            dp[i] = dp[i - 1] + dp[i - 2];
+        Solution solution = new Solution();
+        String coinsLine = scanner.nextLine(); 
+        String amountLine = scanner.nextLine();
+        coinsLine = coinsLine.replaceAll("[^0-9,]", ""); 
+        String[] coinsStr = coinsLine.split(",");
+        int[] coins = new int[coinsStr.length];
+        for (int i = 0; i < coinsStr.length; i++) {
+            coins[i] = Integer.parseInt(coinsStr[i]);
         }
-        return dp[n];
+        int amount = Integer.parseInt(amountLine.replaceAll("[^0-9]", ""));
+        int result = solution.coinChange(coins, amount);
+        System.out.println(result);
+
+        scanner.close();
     }
 }
+ 
 
 ```
 
 ## Output:
-<img width="440" height="203" alt="image" src="https://github.com/user-attachments/assets/08f0798e-a9a5-4b0a-b9cb-89d3e40238bc" />
+<img width="581" height="248" alt="image" src="https://github.com/user-attachments/assets/80bab794-9297-4027-9dd0-9f16e7c5f147" />
 
 
 
